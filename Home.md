@@ -9,4 +9,4 @@ To build a model, you need a file containing words in their normal orthography p
 :a-réir⇥ə ˈ r ē ð
 :abaidh⇥a b i 
 
-The spaces are required so that G2P knows where each phoneme starts and ends. When using IPA (which is possible), this is not a big issue but when using SAMPA-like systems for the phonetic transcriptions, parsing ambiguities may arise.
+The spaces are required so that G2P knows where each phoneme starts and ends. When using IPA (which is possible), this is not a big issue but when using [SAMPA-like systems](https://en.wikipedia.org/wiki/SAMPA) for the phonetic transcriptions, parsing ambiguities may arise.
