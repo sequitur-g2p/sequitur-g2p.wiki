@@ -10,3 +10,10 @@ To build a model, you need a file containing words in their normal orthography p
 :abaidh⇥a b i 
 
 The spaces are required so that G2P knows where each phoneme starts and ends. When using IPA (which is possible), this is not a big issue but when using [https://en.wikipedia.org/wiki/SAMPA SAMPA-like systems] for the phonetic transcriptions, parsing ambiguities may arise.
+
+==IPA, diacritics and other systems==
+It is possible to use IPA but G2P does not cope well with combining diacritics. Because spaces must surround each phoneme, IPA such as /tʰ/ is not an issue as it's a sequence of two characters but /h͂/ (h plus combining tilde) is will confuse G2P. 
+When using [https://en.wikipedia.org/wiki/ASCII non-ASCII characters] and you get gobbledigook, you may need to specify UTF-8 as an encoding from the command line i.e. instead of the default command to build the first model:
+:g2p.py --train train.lex --devel 5% --write-model model-1
+you may need to specify
+:g2p.py --train train.lex --devel 5% --write-model model-1 '''--encoding=UTF8'''
