@@ -14,6 +14,15 @@ The spaces are required so that G2P knows where each phoneme starts and ends. Wh
 ==IPA, diacritics and other systems==
 It is possible to use IPA but G2P does not cope well with combining diacritics. Because spaces must surround each phoneme, IPA such as /tʰ/ is not an issue as it's a sequence of two characters but /h͂/ (h plus combining tilde) is will confuse G2P. 
 When using [https://en.wikipedia.org/wiki/ASCII non-ASCII characters] and you get gobbledigook, you may need to specify UTF-8 as an encoding from the command line i.e. instead of the default command to build the first model:
-:g2p.py --train train.lex --devel 5% --write-model model-1
+:$ g2p.py --train train.lex --devel 5% --write-model model-1
 you may need to specify
-:g2p.py --train train.lex --devel 5% --write-model model-1 '''--encoding=UTF8'''
+:$ g2p.py --train train.lex --devel 5% --write-model model-1 '''--encoding=UTF8'''
+
+==Test and training data==
+To get a decent training and test data set, you can use the suffle command to randomly mix the lines in your data text file while creating the all.lex file:
+:$ shuf data.txt -o all.lex
+Then do a word count:
+:$ wc -l all.lex
+and take the first n lines as training data and the last 1000 as test:
+:$ head -n 14017 all.lex > train.lex
+:$ tail -n 1000 all.lex > test.lex
