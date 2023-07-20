@@ -40,5 +40,5 @@ You can use the --devel ('development data') tag to automatically set aside a ce
 Depending on how you view the output once the first model has been created, you may be faced with lines such as
 : canach    #[0;31m[kanəx]#[0m    (1 errors)
 These are [https://en.wikipedia.org/wiki/ANSI_escape_code ANSI colour codes] G2P uses to colour-code the output on the command line. So to avoid getting cross-eyed, instead of displaying the output in a text editor, try the $ cat command
-:<code>$ cat model-1-output.txt</code>
+:<code>$ cat output.txt</code>
 and you will see errors marked in red, additions in green and correct predictions in white. 
