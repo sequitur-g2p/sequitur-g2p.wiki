@@ -20,7 +20,7 @@ you may need to specify
 
 ==Test and training data==
 To get a decent training and test data set, you can use the suffle command to randomly mix the lines in your data text file while creating the all.lex file:
-:$ shuf data.txt -o all.lex
+<code>$ shuf data.txt -o all.lex</code>
 Then do a word count:
 :$ wc -l all.lex
 and take the first n lines as training data and the last 1000 as test:
