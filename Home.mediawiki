@@ -18,6 +18,8 @@ When using [https://en.wikipedia.org/wiki/ASCII non-ASCII characters] and you ge
 you may need to specify
 :<code>$ g2p.py --train train.lex --devel 5% --write-model model-1 --encoding=UTF8</code>
 
+But it's equally fine to user non-IPA alternatives, for example [https://github.com/ekapolc/ASR_classproject/blob/master/g2p/dic5k.formatted.txt this G2P project for Thai].
+
 ==Test and training data==
 To get a decent training and test data set, you can use the suffle command to randomly mix the lines in your data text file while creating the all.lex file:
 :<code>$ shuf data.txt -o all.lex</code>
