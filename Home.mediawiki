@@ -30,7 +30,7 @@ and take the first n lines as training data and the last 1000 as test:
 ==Line-ending issues==
 If you get gobbledigook, check if your text file was created on Windows, in which case you may have an issue with Windows vs Linux line endings. This may be fixed by running:
 :<code>$ dos2unix train.lex </code>
-:<code>$ dos2unix test.lex
+:<code>$ dos2unix test.lex</code>
 
 ==The --devel tag==
 You can use the --devel ('development data') tag to automatically set aside a certain percentage of your training data to evaluate the model after or in between training in order to tweak some model parameter(s) if needed. It can also be called the 'validation' or 'held out dataset'. The default is 5%:
