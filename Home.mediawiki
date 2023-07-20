@@ -26,3 +26,12 @@ Then do a word count:
 and take the first n lines as training data and the last 1000 as test:
 :$ head -n 14017 all.lex > train.lex
 :$ tail -n 1000 all.lex > test.lex
+
+==Line-ending issues==
+If you get gobbledigook, check if your text file was created on Windows, in which case you may have an issue with Windows vs Linux line endings. This may be fixed by running:
+:$ dos2unix train.lex 
+:$ dos2unix test.lex
+
+==The --devel tag==
+You can use the --devel ('development data') tag to automatically set aside a certain percentage of your training data to evaluate the model after or in between training in order to tweak some model parameter(s) if needed. It can also be called the 'validation' or 'held out dataset'. The default is 5%:
+:$ g2p.py --train train.lex '''--devel 5%''' --write-model model-1 --encoding=UTF8
