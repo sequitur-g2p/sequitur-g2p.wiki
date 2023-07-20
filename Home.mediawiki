@@ -35,3 +35,10 @@ If you get gobbledigook, check if your text file was created on Windows, in whic
 ==The --devel tag==
 You can use the --devel ('development data') tag to automatically set aside a certain percentage of your training data to evaluate the model after or in between training in order to tweak some model parameter(s) if needed. It can also be called the 'validation' or 'held out dataset'. The default is 5%:
 :$ g2p.py --train train.lex '''--devel 5%''' --write-model model-1 --encoding=UTF8
+
+==#[0;31m==
+Depending on how you view the output once the first model has been created, you may be faced with lines such as
+: canach    #[0;31m[kanəx]#[0m    (1 errors)
+These are [https://en.wikipedia.org/wiki/ANSI_escape_code ANSI colour codes] G2P uses to colour-code the output on the command line. So to avoid getting cross-eyed, instead of displaying the output in a text editor, try the $ cat command:
+:$ cat model-1-output.txt
+and you will see errors marked in red, additions in green and correct predictions in white. 
