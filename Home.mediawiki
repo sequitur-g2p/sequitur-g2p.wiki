@@ -12,7 +12,7 @@ To build a model, you need a file containing words in their normal orthography p
 The spaces are required so that G2P knows where each phoneme starts and ends because when using using [https://en.wikipedia.org/wiki/SAMPA SAMPA-like systems] for the phonetic transcriptions and certain IPA combinations, parsing ambiguities may arise. For example if ''a'' is used for a long /aː/ and ''a'' for a short /a/, then G2P would have to guess whether this is a sequence of ''aa + a'' or ''a + aa'' and so on.
 
 ==IPA, diacritics and other systems==
-It is possible to use IPA but G2P does not cope well with combining diacritics. Because spaces must surround each phoneme, IPA such as /tʰ/ is not an issue as it's a sequence of two characters but /h͂/ (h plus combining tilde) is will confuse G2P. 
+It is possible to use IPA but G2P does not cope well with combining diacritics. Because spaces must surround each phoneme, IPA such as /tʰ/ is not an issue as it's a sequence of two characters but /h͂/ (h plus combining tilde) will confuse G2P. 
 When using [https://en.wikipedia.org/wiki/ASCII non-ASCII characters] and you get gobbledigook, you may need to specify UTF-8 as an encoding from the command line i.e. instead of the default command to build the first model:
 :<code>$ g2p.py --train train.lex --devel 5% --write-model model-1</code>
 you may need to specify
